@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>లాగిన్ (Login)</h1>
+<form method="post" class="card">
+  <label>ఫోన్ నంబర్ (Phone)<input name="phone" inputmode="numeric" maxlength="10" required></label>
+  <label>పాస్‌వర్డ్ (Password)<input type="password" name="password" required></label>
+  <button>లాగిన్</button>
+  <p>కొత్తవారా? <a href="{{ url_for('register') }}">ఖాతా తయారు చేయండి</a></p>
+</form>
+{% endblock %}

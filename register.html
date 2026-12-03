@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>కొత్త ఖాతా (Register)</h1>
+<form method="post" class="card">
+  <label>రైతు పేరు (Name)<input name="name" required></label>
+  <label>ఫోన్ నంబర్ (Phone)<input name="phone" inputmode="numeric" maxlength="10" required></label>
+  <label>గ్రామం (Village)<input name="village"></label>
+  <label>పాస్‌వర్డ్ (Password)<input type="password" name="password" minlength="6" required></label>
+  <button>ఖాతా తయారు చేయండి</button>
+  <p>ఇప్పటికే ఖాతా ఉందా? <a href="{{ url_for('login') }}">లాగిన్</a></p>
+</form>
+{% endblock %}

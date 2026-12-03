@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>లింక్ సురక్షితమేనా?</h1>
+<p>మీకు వచ్చిన లింక్‌ను నొక్కే ముందు ఇక్కడ పేస్ట్ చేయండి.</p>
+<div class="card">
+  <input id="url" type="text" placeholder="లింక్ ఇక్కడ పేస్ట్ చేయండి (Paste link)">
+  <button id="go" onclick="checkLink()">తనిఖీ చేయండి (Check)</button>
+</div>
+
+<section id="result" class="result" hidden>
+  <h2 id="verdict"></h2>
+  <p id="msg"></p>
+  <ul id="reasons"></ul>
+  <button class="ghost" onclick="speak(lastText)">🔊 మళ్ళీ వినండి</button>
+</section>
+
+{% if history %}
+<h3>ఇటీవల తనిఖీలు</h3>
+<ul class="history">
+  {% for h in history %}
+  <li class="{{ h.level }}"><span>{{ h.url }}</span><small>{{ h.created }}</small></li>
+  {% endfor %}
+</ul>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

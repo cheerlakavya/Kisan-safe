@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>పాస్‌వర్డ్ మర్చిపోయారా? (Forgot Password)</h1>
+<form method="post" class="card">
+  <label>ఫోన్ నంబర్ (Phone)<input name="phone" inputmode="numeric" maxlength="10" required></label>
+  <label>రిజిస్టర్ చేసినప్పుడు ఇచ్చిన గ్రామం (Village)<input name="village" required></label>
+  <label>కొత్త పాస్‌వర్డ్ (New Password)<input type="password" name="password" minlength="6" required></label>
+  <button>పాస్‌వర్డ్ మార్చండి</button>
+  <p><a href="{{ url_for('login') }}">లాగిన్ కు వెళ్ళండి</a></p>
+</form>
+{% endblock %}
